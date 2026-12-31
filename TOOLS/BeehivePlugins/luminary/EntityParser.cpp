@@ -56,33 +56,37 @@ namespace luminary
 
 	void RecursiveFindASMFiles(ion::io::FileDevice& fileDevice, const std::string& directory, std::vector<std::string>& asmFiles)
 	{
-		std::vector<ion::io::FileDevice::DirectoryItem> contents;
-		fileDevice.ReadDirectory(directory, contents);
-
-		for (int i = 0; i < contents.size(); i++)
+		//Ignore SAMPLES folder
+		if (ion::string::GetFilename(directory) != "SAMPLES")
 		{
-			if (contents[i].m_fileType == ion::io::FileDevice::FileType::Directory)
+			std::vector<ion::io::FileDevice::DirectoryItem> contents;
+			fileDevice.ReadDirectory(directory, contents);
+
+			for (int i = 0; i < contents.size(); i++)
 			{
-				if (contents[i].m_filename != "." && contents[i].m_filename != "..")
+				if (contents[i].m_fileType == ion::io::FileDevice::FileType::Directory)
 				{
-					std::string subDir = directory + fileDevice.GetPathSeparator() + contents[i].m_filename;
-					RecursiveFindASMFiles(fileDevice, subDir, asmFiles);
-				}
-			}
-			else if (contents[i].m_fileType == ion::io::FileDevice::FileType::File)
-			{
-				for (int j = 0; j < s_asmExtensions.size(); j++)
-				{
-					if (ion::string::EndsWith(ion::string::ToLower(contents[i].m_filename), s_asmExtensions[j]))
+					if (contents[i].m_filename != "." && contents[i].m_filename != "..")
 					{
-						std::string fullPath = directory + fileDevice.GetPathSeparator() + contents[i].m_filename;
-
-						if (std::find(asmFiles.begin(), asmFiles.end(), fullPath) == asmFiles.end())
+						std::string subDir = directory + fileDevice.GetPathSeparator() + contents[i].m_filename;
+						RecursiveFindASMFiles(fileDevice, subDir, asmFiles);
+					}
+				}
+				else if (contents[i].m_fileType == ion::io::FileDevice::FileType::File)
+				{
+					for (int j = 0; j < s_asmExtensions.size(); j++)
+					{
+						if (ion::string::EndsWith(ion::string::ToLower(contents[i].m_filename), s_asmExtensions[j]))
 						{
-							asmFiles.push_back(fullPath);
-						}
+							std::string fullPath = directory + fileDevice.GetPathSeparator() + contents[i].m_filename;
 
-						break;
+							if (std::find(asmFiles.begin(), asmFiles.end(), fullPath) == asmFiles.end())
+							{
+								asmFiles.push_back(fullPath);
+							}
+
+							break;
+						}
 					}
 				}
 			}
