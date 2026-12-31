@@ -18,6 +18,8 @@ PHYS_EntityFindFloor:
     ;  a2   Terrain tileset data
     ;  a3   Entity
     ;  d2.w Map width (stamps)
+    ;  d3.w Probe offset X
+    ;  d4.w Probe offset Y
     ; Out:
     ;  d3.w Terrain flags + angle
     ;  d7.w Position Y (object space)
@@ -29,6 +31,8 @@ PHYS_EntityFindFloor:
     subi.w #VDP_SPRITE_BORDER_X, d0                     ; X to map space
     subi.w #VDP_SPRITE_BORDER_Y+PHYS_STEP_HEIGHT, d1    ; Y to map space - step height
     add.w  Entity_ExtentsY(a3), d1                      ; Centre to Y probe offset
+    add.w  d3, d0                                       ; Probe offset X
+    add.w  d4, d1                                       ; Probe offset Y
 
     ; Probe for floor
     move.l #1<<COLLISION_TEST_BIT_TERRAIN_L, d5

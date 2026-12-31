@@ -102,6 +102,8 @@ EMotobug_Update:
     move.l SceneData_ColStampset(a4), a1
     move.l SceneData_ColTileset(a4), a2
     move.w SceneData_ColMapWidthStamps(a4), d2
+    move.w #0x0, d3
+    move.w #0x0, d4
     bsr    PHYS_EntityFindFloor
     POP.L  a0
     btst   #COLLISION_FLAG_BIT_TERRAIN_W, d3
