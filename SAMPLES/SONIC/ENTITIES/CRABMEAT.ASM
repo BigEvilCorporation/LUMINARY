@@ -14,15 +14,13 @@ ECRABMEAT_STATE_RESET                    equ 2
 ECRABMEAT_VEL_X                          equ 0x00008000
 ECRABMEAT_WAIT_TIME                      equ 60*1
 
-ECRABMEAT_PROJECTILE_WIDTH               equ 0x10
-ECRABMEAT_PROJECTILE_HEIGHT              equ 0x10
 ECRABMEAT_PROJECTILE_VELX                equ 0x00006000
 ECRABMEAT_PROJECTILE_IMPULSE_Y           equ 0x00028000
 ECRABMEAT_PROJECTILE_GRAVITY             equ 0x00001800
 ECRABMEAT_PROJECTILE_OFFSETX             equ 0x0010
 ECRABMEAT_PROJECTILE_OFFSETY             equ 0x0008
-ECRABMEAT_PROJECTILE_DESPAWN_DIST_X      equ VDP_SCREEN_WIDTH_PX*2
-ECRABMEAT_PROJECTILE_DESPAWN_DIST_Y      equ VDP_SCREEN_HEIGHT_PX*2
+
+	PROJECTILE_DEFINE Crabmeat,actor_crabmeat_spritesheet_projectile,actor_crabmeat_sheet_projectile_anim_projectile,0
 
 ; Crabmeat spawn data
     ENTITY_SPAWN_DATA_BEGIN ECrabmeat
@@ -37,29 +35,6 @@ ECrabmeat_State                          rs.b 1
     ENT_COMPONENT ECSprite
     ENT_COMPONENT ECEnemy
     ENTITY_END
-
-; Crabmeat projectile spawn data
-    ENTITY_SPAWN_DATA_BEGIN SDCrabProjectile
-    ENTITY_SPAWN_DATA_END
-
-; Crabmeat projectile entity
-    ENTITY_BEGIN EcrabProjectile
-EcrabProjectile_VelX                     rs.l 1
-EcrabProjectile_VelY                     rs.l 1
-    ENT_COMPONENT ECSprite
-    ENT_COMPONENT ECEnemy
-    ENTITY_END
-
-; Crabmeat projectile default spawn data
-    ENTITY_SPAWN_DATA ECrabProjectile_Default_SpawnData,0
-	; ECSprite
-    dc.l   0x0                                              ; SDSprite_Actor
-    dc.l   actor_crabmeat_spritesheet_projectile            ; SDSprite_Sheet
-    dc.l   actor_crabmeat_sheet_projectile_anim_projectile  ; SDSprite_Animation
-    dc.b   0x0                                              ; SDSprite_PaletteSlotIdx
-    dc.b   0x0                                              ; SDSprite_DrawPriority
-    dc.b   0x0                                              ; SDSprite_StateFlags
-	even
 
 ECrabmeat_Initialise:
     ; ======================================
@@ -253,77 +228,16 @@ ECrabMeat_SpawnProjectile:
     ; d1.w Offset Y
     ; ======================================
 
-    PUSHM.L a0-a2
     PUSH.W d0
     add.w  Entity_PosX(a0), d0
     add.w  Entity_PosY(a0), d1
-    move.w #ECRABMEAT_PROJECTILE_WIDTH, d2
-    move.w #ECRABMEAT_PROJECTILE_HEIGHT, d3
-    lea    ECrabProjectile_TypeDesc, a0
-    lea    ECrabProjectile_Default_SpawnData, a1
-    bsr    ENT_SpawnEntity
+    PROJECTILE_SPAWN Crabmeat,d0,d1,#ECRABMEAT_PROJECTILE_VELX,#-ECRABMEAT_PROJECTILE_IMPULSE_Y,#0x0,#ECRABMEAT_PROJECTILE_GRAVITY,a2
     POP.W  d0
-
+    
     ; Reverse velocity if facing left
     tst.w  d0
     bge    @FaceRight
-    neg.l  ECrabProjectile_VelX(a0)
+    neg.l  EProjectile_VelX(a2)
     @FaceRight:
 
-    POPM.L a0-a2
-
-    rts
-
-ECrabProjectile_Initialise:
-    ; ======================================
-    ; ECrabProjectile constructor
-    ; ======================================
-	; a0   Entity
-    ; a1   Entity spawn data
-    ; ======================================
-
-    move.l #ECRABMEAT_PROJECTILE_VELX, EcrabProjectile_VelX(a0)
-    move.l #-ECRABMEAT_PROJECTILE_IMPULSE_Y, EcrabProjectile_VelY(a0)
-
-    rts
-
-ECrabProjectile_Shutdown:
-    rts
-
-ECrabProjectile_Update:
-    ; ======================================
-    ; ECrabProjectile movement path update
-    ; ======================================
-	; a0   Entity
-    ; ======================================
-    
-    ; Move
-    move.l EcrabProjectile_VelX(a0), d0
-    move.l EcrabProjectile_VelY(a0), d1
-    addi.l #ECRABMEAT_PROJECTILE_GRAVITY, d1
-    move.l d1, EcrabProjectile_VelY(a0)
-    add.l  d0, Entity_PosX(a0)
-    add.l  d1, Entity_PosY(a0)
-
-    ; If out of camera distance, despawn
-    move.l RAM_CAMERA_CURRENT, a1
-    move.w Entity_PosX(a0), d0
-    move.w Camera_PosX(a1), d1
-    sub.w  d1, d0
-    ABS.W  d0
-    cmp.w  #ECRABMEAT_PROJECTILE_DESPAWN_DIST_X, d0
-    bge    @Despawn
-    move.w Entity_PosY(a0), d0
-    move.w Camera_PosY(a1), d1
-    sub.w  d1, d0
-    ABS.W  d0
-    cmp.w  #ECRABMEAT_PROJECTILE_DESPAWN_DIST_Y, d0
-    bge    @Despawn
-
-    rts
-    
-    @Despawn:
-
-    bsr    ENT_DespawnEntity
-    
     rts
