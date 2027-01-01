@@ -206,14 +206,14 @@ SceneEntitySpawnData_ghz1_ECrabmeat_ECrabmeat80:
 	dc.b 0	; SDSprite_StateFlags
 	even
 
-SceneEntitySpawnData_ghz1_ENewtronG_ENewtronG81:
+SceneEntitySpawnData_ghz1_ENewtronB_ENewtronB82:
 	IFND FINAL
-	dc.b "ENewtronG81",0,0,0,0,0
+	dc.b "ENewtronB82",0,0,0,0,0
 	ENDIF
-	dc.w 0x0051	; EntitySpawnData_Id
+	dc.w 0x0052	; EntitySpawnData_Id
 	; ECSprite
 	dc.l 0	; SDSprite_Actor
-	dc.l actor_newtron_spritesheet_green	; SDSprite_Sheet
+	dc.l actor_newtron_spritesheet_blue	; SDSprite_Sheet
 	dc.l 0	; SDSprite_Animation
 	dc.b 0x01	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
@@ -313,9 +313,9 @@ SceneEntityDataDynamic_ghz1:
 	dc.l SceneEntitySpawnData_ghz1_ECrabmeat_ECrabmeat80
 	dc.w 0x0930, 0x03D0	; SceneEntity_Pos
 	dc.w 0x0018, 0x0010	; SceneEntity_Extents
-	dc.l ENewtronG_Typedesc
-	dc.l SceneEntitySpawnData_ghz1_ENewtronG_ENewtronG81
-	dc.w 0x02B8, 0x0428	; SceneEntity_Pos
+	dc.l ENewtronB_Typedesc
+	dc.l SceneEntitySpawnData_ghz1_ENewtronB_ENewtronB82
+	dc.w 0x02B8, 0x03F8	; SceneEntity_Pos
 	dc.w 0x0014, 0x0014	; SceneEntity_Extents
 
 SceneStampAnims_ghz1:

@@ -192,6 +192,11 @@ ECSprite_LoadAnimation:
     cmpa.w #0x0, a2
     beq    @NoAnim
 
+    ; Set first anim frame
+    move.l SpriteAnim_KeyframeTrackFrameId(a2), a3              ; Get keyframe track
+    move.l (a3), ECSprite_CurrentFrame(a0)                      ; Set first frame
+    bset   #ECSPRITE_STATE_FLAG_DIRTY, ECSprite_StateFlags(a0)  ; Load frame on next render
+
     move.w SpriteAnim_DefaultSpeed(a2), d0					    ; Set default speed
     FIXED8_TO_INT d0
     move.w d0, ECSprite_AnimSpeed(a0)
@@ -350,13 +355,12 @@ ECSprite_DrawAll:
     move.l a0, ECSprite_CurrentFrame(a3); Store new frame
 
     @ForceLoadFrame:
-
-    move.l a0, a1                       ; Set frame for loading
 	
     ; Load new frame
     PUSHM.L d0-d3/a0-a3
     bclr   #ECSPRITE_STATE_FLAG_DIRTY, ECSprite_StateFlags(a3) ; Clear dirty flag
     move.l ECSprite_VRAMHndl(a3), d0
+    move.l ECSprite_CurrentFrame(a3), a1
     move.w SpriteFrame_SizeTiles(a1), d1
     move.l SpriteFrame_TileData(a1), a0 ; Load tiles to VRAM
     lsl.w  #SIZE_TILE_SHIFT_B, d0

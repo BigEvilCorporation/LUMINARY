@@ -71,17 +71,27 @@ actor_newtron_sheet_projectile_anim_projectile_track_frames:
 
 	even
 
+actor_newtron_sheet_blue_anim_move:
+	dc.l actor_newtron_sheet_blue_anim_move_track_frames	; Frame ID keyframe track
+	dc.w 0x0001	; Num keyframes
+	dc.w 0x0000	; Default speed
+	dc.b 0x1	; Default loop flag
+	even
+
+actor_newtron_sheet_blue_anim_move_track_frames:
+	dc.l actor_newtron_sheet_blue_frame_5_header
+
+	even
 actor_newtron_sheet_blue_anim_fade_in:
 	dc.l actor_newtron_sheet_blue_anim_fade_in_track_frames	; Frame ID keyframe track
-	dc.w 0x0005	; Num keyframes
-	dc.w 0x0A00	; Default speed
+	dc.w 0x0004	; Num keyframes
+	dc.w 0x0F00	; Default speed
 	dc.b 0x1	; Default loop flag
 	even
 
 actor_newtron_sheet_blue_anim_fade_in_track_frames:
 	dc.l actor_newtron_sheet_blue_frame_0_header
 	dc.l actor_newtron_sheet_blue_frame_1_header
-	dc.l actor_newtron_sheet_blue_frame_2_header
 	dc.l actor_newtron_sheet_blue_frame_3_header
 	dc.l actor_newtron_sheet_blue_frame_4_header
 
