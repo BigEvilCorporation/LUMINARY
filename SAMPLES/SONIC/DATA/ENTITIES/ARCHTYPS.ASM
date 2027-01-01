@@ -10,6 +10,7 @@ Archetype_EMotobug_Motobug1:
 	dc.b 0x00	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
 	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
 	even
 	; ECSprite
 	dc.l 0	; SDSprite_Actor
@@ -18,6 +19,7 @@ Archetype_EMotobug_Motobug1:
 	dc.b 0x00	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
 	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
 	even
 	; ECScript
 	dc.l data_script_EMotobug	; SDScript_ScriptData

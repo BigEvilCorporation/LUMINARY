@@ -13,7 +13,7 @@ ENEWTRON_B_ACTIVATION_DISTANCE_Y  equ 0x0040
 ENEWTRON_B_DROP_ANIM_FRAME        equ 3
 ENEWTRON_B_THRUSTER_OFFSET_X      equ 28
 ENEWTRON_B_THRUSTER_OFFSET_Y      equ -10
-ENEWTRON_B_VEL_X                  equ -0x00010000
+ENEWTRON_B_VEL_X                  equ -0x00020000
 ENEWTRON_B_DESPAWN_DIST_X         equ VDP_SCREEN_WIDTH_PX*2
 ENEWTRON_B_DESPAWN_DIST_Y         equ VDP_SCREEN_HEIGHT_PX*2
 
@@ -153,7 +153,13 @@ ENewtronB_Update:
     beq    @InAir
 
     ; Start moving
-    move.l #-EFLICKY_VEL_X, ECPhysBodyBasic_VelX(a1)
+    move.l #ENEWTRON_B_VEL_X, d0
+    ENT_GETCOMPONENT ENewtronB,SpriteBody,a0,a2
+    btst   #VDP_SPRITE_FLAG_FLIPX-8, ECSprite_DrawFlags(a2)
+    beq    @NoFlip
+    neg.l  d0
+    @NoFlip:
+    move.l d0, ECPhysBodyBasic_VelX(a1)
 
     ; Play move anim
     PUSH.L a0

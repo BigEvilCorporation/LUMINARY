@@ -10,6 +10,7 @@ SceneEntitySpawnData_ghz1_EPlayer_EPlayer62:
 	dc.b 0x01	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
 	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
 	even
 	; ECScript
 	dc.l data_script_EPlayer	; SDScript_ScriptData
@@ -30,6 +31,7 @@ SceneEntitySpawnData_ghz1_EMotobug_Motobug1:
 	dc.b 0x01	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
 	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
 	even
 	; ECSprite
 	dc.l 0	; SDSprite_Actor
@@ -38,6 +40,7 @@ SceneEntitySpawnData_ghz1_EMotobug_Motobug1:
 	dc.b 0x01	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
 	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
 	even
 	; ECScript
 	dc.l data_script_EMotobug	; SDScript_ScriptData
@@ -58,6 +61,7 @@ SceneEntitySpawnData_ghz1_ERing_ERing67:
 	dc.b 0x03	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
 	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
 	even
 
 SceneEntitySpawnData_ghz1_ERing_ERing68:
@@ -72,6 +76,7 @@ SceneEntitySpawnData_ghz1_ERing_ERing68:
 	dc.b 0x03	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
 	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
 	even
 
 SceneEntitySpawnData_ghz1_ERing_ERing69:
@@ -86,6 +91,7 @@ SceneEntitySpawnData_ghz1_ERing_ERing69:
 	dc.b 0x03	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
 	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
 	even
 
 SceneEntitySpawnData_ghz1_EBuzzbomb_BuzzBomb1:
@@ -100,6 +106,7 @@ SceneEntitySpawnData_ghz1_EBuzzbomb_BuzzBomb1:
 	dc.b 0x01	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
 	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
 	even
 	; ECSprite
 	dc.l 0	; SDSprite_Actor
@@ -108,6 +115,7 @@ SceneEntitySpawnData_ghz1_EBuzzbomb_BuzzBomb1:
 	dc.b 0x01	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
 	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
 	even
 	; ECSprite
 	dc.l 0	; SDSprite_Actor
@@ -116,6 +124,7 @@ SceneEntitySpawnData_ghz1_EBuzzbomb_BuzzBomb1:
 	dc.b 0x01	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
 	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
 	even
 	; ECSprite
 	dc.l 0	; SDSprite_Actor
@@ -124,6 +133,7 @@ SceneEntitySpawnData_ghz1_EBuzzbomb_BuzzBomb1:
 	dc.b 0x01	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
 	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
 	even
 
 SceneEntitySpawnData_ghz1_EBridge_EBridge75:
@@ -168,6 +178,7 @@ SceneEntitySpawnData_ghz1_EChopper_EChopper78:
 	dc.b 0x01	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
 	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
 	even
 
 SceneEntitySpawnData_ghz1_EMonitor_EMonitor79:
@@ -182,6 +193,7 @@ SceneEntitySpawnData_ghz1_EMonitor_EMonitor79:
 	dc.b 0x01	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
 	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
 	even
 	; ECSprite
 	dc.l 0	; SDSprite_Actor
@@ -190,6 +202,7 @@ SceneEntitySpawnData_ghz1_EMonitor_EMonitor79:
 	dc.b 0x01	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
 	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
 	even
 
 SceneEntitySpawnData_ghz1_ECrabmeat_ECrabmeat80:
@@ -204,13 +217,14 @@ SceneEntitySpawnData_ghz1_ECrabmeat_ECrabmeat80:
 	dc.b 0x01	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
 	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
 	even
 
-SceneEntitySpawnData_ghz1_ENewtronB_ENewtronB82:
+SceneEntitySpawnData_ghz1_ENewtronB_ENewtronB85:
 	IFND FINAL
-	dc.b "ENewtronB82",0,0,0,0,0
+	dc.b "ENewtronB85",0,0,0,0,0
 	ENDIF
-	dc.w 0x0052	; EntitySpawnData_Id
+	dc.w 0x0055	; EntitySpawnData_Id
 	; ECSprite
 	dc.l 0	; SDSprite_Actor
 	dc.l actor_newtron_spritesheet_blue	; SDSprite_Sheet
@@ -218,6 +232,46 @@ SceneEntitySpawnData_ghz1_ENewtronB_ENewtronB82:
 	dc.b 0x01	; SDSprite_PaletteSlotIdx
 	dc.b 0	; SDSprite_DrawPriority
 	dc.b 0	; SDSprite_StateFlags
+	dc.b 1	; SDSprite_FlippedX
+	even
+	; ECSprite
+	dc.l 0	; SDSprite_Actor
+	dc.l actor_newtron_spritesheet_thruster	; SDSprite_Sheet
+	dc.l actor_newtron_sheet_thruster_anim_thruster	; SDSprite_Animation
+	dc.b 0x01	; SDSprite_PaletteSlotIdx
+	dc.b 0	; SDSprite_DrawPriority
+	dc.b 0	; SDSprite_StateFlags
+	dc.b 1	; SDSprite_FlippedX
+	even
+
+SceneEntitySpawnData_ghz1_ENewtronG_ENewtronG83:
+	IFND FINAL
+	dc.b "ENewtronG83",0,0,0,0,0
+	ENDIF
+	dc.w 0x0053	; EntitySpawnData_Id
+	; ECSprite
+	dc.l 0	; SDSprite_Actor
+	dc.l actor_newtron_spritesheet_green	; SDSprite_Sheet
+	dc.l 0	; SDSprite_Animation
+	dc.b 0x01	; SDSprite_PaletteSlotIdx
+	dc.b 0	; SDSprite_DrawPriority
+	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
+	even
+
+SceneEntitySpawnData_ghz1_ENewtronG_ENewtronG84:
+	IFND FINAL
+	dc.b "ENewtronG84",0,0,0,0,0
+	ENDIF
+	dc.w 0x0054	; EntitySpawnData_Id
+	; ECSprite
+	dc.l 0	; SDSprite_Actor
+	dc.l actor_newtron_spritesheet_green	; SDSprite_Sheet
+	dc.l 0	; SDSprite_Animation
+	dc.b 0x01	; SDSprite_PaletteSlotIdx
+	dc.b 0	; SDSprite_DrawPriority
+	dc.b 0	; SDSprite_StateFlags
+	dc.b 0	; SDSprite_FlippedX
 	even
 
 
@@ -314,8 +368,16 @@ SceneEntityDataDynamic_ghz1:
 	dc.w 0x0930, 0x03D0	; SceneEntity_Pos
 	dc.w 0x0018, 0x0010	; SceneEntity_Extents
 	dc.l ENewtronB_Typedesc
-	dc.l SceneEntitySpawnData_ghz1_ENewtronB_ENewtronB82
-	dc.w 0x02B8, 0x03F8	; SceneEntity_Pos
+	dc.l SceneEntitySpawnData_ghz1_ENewtronB_ENewtronB85
+	dc.w 0x2120, 0x03B8	; SceneEntity_Pos
+	dc.w 0x0014, 0x0014	; SceneEntity_Extents
+	dc.l ENewtronG_Typedesc
+	dc.l SceneEntitySpawnData_ghz1_ENewtronG_ENewtronG83
+	dc.w 0x1ED8, 0x03A8	; SceneEntity_Pos
+	dc.w 0x0014, 0x0014	; SceneEntity_Extents
+	dc.l ENewtronG_Typedesc
+	dc.l SceneEntitySpawnData_ghz1_ENewtronG_ENewtronG84
+	dc.w 0x1E98, 0x03E8	; SceneEntity_Pos
 	dc.w 0x0014, 0x0014	; SceneEntity_Extents
 
 SceneStampAnims_ghz1:
@@ -376,5 +438,5 @@ SceneData_ghz1:
 	dc.w 0x0028	; SceneData_ColMapWidthStamps
 	dc.w 0x0006	; SceneData_ColMapHeightStamps
 	dc.w 0x0002	; SceneData_StaticEntityCount
-	dc.w 0x000D	; SceneData_DynamicEntityCount
+	dc.w 0x000F	; SceneData_DynamicEntityCount
 	dc.w 0x0002	; SceneData_StampAnimCount

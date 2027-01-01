@@ -23,6 +23,7 @@ SDSprite_Animation                      rs.l 1  ; [TAGS=SPRITE_ANIM]
 SDSprite_PaletteSlotIdx                 rs.b 1  ; [TAGS=PALETTE_SLOT]
 SDSprite_DrawPriority                   rs.b 1
 SDSprite_StateFlags                     rs.b 1  ; Initial state flags
+SDSprite_FlippedX                       rs.b 1  ; Flipped on X axis
     COMPONENT_SPAWN_DATA_END
 
     ENTITY_COMPONENT_BEGIN ECSprite
@@ -68,6 +69,11 @@ ECSprite_Initialise:
     move.b SDSprite_StateFlags(a1), d0
     or.b   #(1<<ECSPRITE_STATE_FLAG_VISIBLE)|(1<<ECSPRITE_STATE_FLAG_ONSCREEN), d0
     move.b d0, ECSprite_StateFlags(a0)
+
+    tst.b  SDSprite_FlippedX(a1)
+    beq    @NoFlipX
+    eor.b  #(1<<(VDP_SPRITE_FLAG_FLIPX))>>8, ECSprite_DrawFlags(a0)
+    @NoFlipX:
 
     ; Set palette
     move.b SDSprite_PaletteSlotIdx(a1), d0
