@@ -28,10 +28,16 @@
 	include 'DATA\SPRITES\\sonic.ASM'
 	even
 
+	include 'DATA\SPRITES\\crabmeat.ASM'
+	even
+
 	include 'DATA\SPRITES\\chopper.ASM'
 	even
 
 	include 'DATA\SPRITES\\monitor.ASM'
+	even
+
+	include 'DATA\SPRITES\\newtron.ASM'
 	even
 
 	include 'DATA\SPRITES\\buzzbomb.ASM'

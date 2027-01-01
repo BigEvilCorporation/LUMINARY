@@ -25,10 +25,16 @@
 	include 'DATA\ANIMS\\sonic.ASM'
 	even
 
+	include 'DATA\ANIMS\\crabmeat.ASM'
+	even
+
 	include 'DATA\ANIMS\\chopper.ASM'
 	even
 
 	include 'DATA\ANIMS\\monitor.ASM'
+	even
+
+	include 'DATA\ANIMS\\newtron.ASM'
 	even
 
 	include 'DATA\ANIMS\\buzzbomb.ASM'

@@ -192,6 +192,34 @@ SceneEntitySpawnData_ghz1_EMonitor_EMonitor79:
 	dc.b 0	; SDSprite_StateFlags
 	even
 
+SceneEntitySpawnData_ghz1_ECrabmeat_ECrabmeat80:
+	IFND FINAL
+	dc.b "ECrabmeat80",0,0,0,0,0
+	ENDIF
+	dc.w 0x0050	; EntitySpawnData_Id
+	; ECSprite
+	dc.l 0	; SDSprite_Actor
+	dc.l actor_crabmeat_spritesheet_idle	; SDSprite_Sheet
+	dc.l 0	; SDSprite_Animation
+	dc.b 0x01	; SDSprite_PaletteSlotIdx
+	dc.b 0	; SDSprite_DrawPriority
+	dc.b 0	; SDSprite_StateFlags
+	even
+
+SceneEntitySpawnData_ghz1_ENewtronG_ENewtronG81:
+	IFND FINAL
+	dc.b "ENewtronG81",0,0,0,0,0
+	ENDIF
+	dc.w 0x0051	; EntitySpawnData_Id
+	; ECSprite
+	dc.l 0	; SDSprite_Actor
+	dc.l actor_newtron_spritesheet_green	; SDSprite_Sheet
+	dc.l 0	; SDSprite_Animation
+	dc.b 0x01	; SDSprite_PaletteSlotIdx
+	dc.b 0	; SDSprite_DrawPriority
+	dc.b 0	; SDSprite_StateFlags
+	even
+
 
 SceneEntity_ghz1_SELayerSwitch_LoopSwitch1_Top:
 	IFND FINAL
@@ -281,16 +309,24 @@ SceneEntityDataDynamic_ghz1:
 	dc.l SceneEntitySpawnData_ghz1_EMonitor_EMonitor79
 	dc.w 0x02C8, 0x03D0	; SceneEntity_Pos
 	dc.w 0x0010, 0x0010	; SceneEntity_Extents
+	dc.l ECrabmeat_Typedesc
+	dc.l SceneEntitySpawnData_ghz1_ECrabmeat_ECrabmeat80
+	dc.w 0x0930, 0x03D0	; SceneEntity_Pos
+	dc.w 0x0018, 0x0010	; SceneEntity_Extents
+	dc.l ENewtronG_Typedesc
+	dc.l SceneEntitySpawnData_ghz1_ENewtronG_ENewtronG81
+	dc.w 0x02B8, 0x0428	; SceneEntity_Pos
+	dc.w 0x0014, 0x0014	; SceneEntity_Extents
 
 SceneStampAnims_ghz1:
-	dc.b "ghz_moonflower",0,0
-	dc.l actor_ghz_moonflower_spritesheet_ghz_moonflower
-	dc.l actor_ghz_moonflower_sheet_ghz_moonflower_anim_raise
-	dc.w 0x02D0	; StampAnim_TileIndex
 	dc.b "ghz_sunflower",0,0,0
 	dc.l actor_ghz_sunflower_spritesheet_ghz_sunflower
 	dc.l actor_ghz_sunflower_sheet_ghz_sunflower_anim_rotate
 	dc.w 0x02C0	; StampAnim_TileIndex
+	dc.b "ghz_moonflower",0,0
+	dc.l actor_ghz_moonflower_spritesheet_ghz_moonflower
+	dc.l actor_ghz_moonflower_sheet_ghz_moonflower_anim_raise
+	dc.w 0x02D0	; StampAnim_TileIndex
 
 StreamingMap_ghz1_PlaneA:
 	dc.l 0x00000000	; StreamingMap_PlaneAddr
@@ -340,5 +376,5 @@ SceneData_ghz1:
 	dc.w 0x0028	; SceneData_ColMapWidthStamps
 	dc.w 0x0006	; SceneData_ColMapHeightStamps
 	dc.w 0x0002	; SceneData_StaticEntityCount
-	dc.w 0x000B	; SceneData_DynamicEntityCount
+	dc.w 0x000D	; SceneData_DynamicEntityCount
 	dc.w 0x0002	; SceneData_StampAnimCount
