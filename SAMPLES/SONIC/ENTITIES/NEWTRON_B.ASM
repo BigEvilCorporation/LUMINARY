@@ -29,7 +29,8 @@ ENEWTRON_B_STATE_MOVING           equ 3
 ; Newtron entity
     ENTITY_BEGIN ENewtronB
 ENewtronB_State                 rs.b 1
-    ENT_COMPONENT ECSprite
+    ENT_COMPONENT_NAMED ECSprite,SpriteBody
+    ENT_COMPONENT_NAMED ECSprite,SpriteThruster
     ENT_COMPONENT ECPhysBodyBasic
     ENT_COMPONENT ECEnemy
     ENTITY_END
@@ -47,13 +48,19 @@ ENewtronB_Initialise:
 
     ; Hide and stay still until activated
     move.b #ENEWTRON_B_STATE_HIDDEN, ENewtronB_State(a0)
-    ENT_GETCOMPONENT ENewtronB,ECSprite,a0,a1
-    ENT_GETCOMPONENT ENewtronB,ECPhysBodyBasic,a0,a2
+    ENT_GETCOMPONENT ENewtronB,SpriteBody,a0,a1
+    ENT_GETCOMPONENT ENewtronB,SpriteThruster,a0,a2
+    ENT_GETCOMPONENT ENewtronB,ECPhysBodyBasic,a0,a3
     bclr   #ECSPRITE_STATE_FLAG_VISIBLE, ECSprite_StateFlags(a1)
-    bclr   #ECPHYSBODY_FLAG_BIT_GRAVITY, ECPhysBodyBasic_Flags(a2)
+    bclr   #ECSPRITE_STATE_FLAG_VISIBLE, ECSprite_StateFlags(a2)
+    bclr   #ECPHYSBODY_FLAG_BIT_GRAVITY, ECPhysBodyBasic_Flags(a3)
+
+    ; Offset thruster
+    move.b #ENEWTRON_B_THRUSTER_OFFSET_X, ECSprite_PosX(a2)
+    move.b #ENEWTRON_B_THRUSTER_OFFSET_Y, ECSprite_PosY(a2)
 
     ; Don't collide with walls
-    bclr   #ECPHYSBODY_FLAG_BIT_COL_WALL, ECPhysBodyBasic_Flags(a2)
+    bclr   #ECPHYSBODY_FLAG_BIT_COL_WALL, ECPhysBodyBasic_Flags(a3)
 
     rts
 
@@ -100,7 +107,7 @@ ENewtronB_Update:
 
     ; Fade in
     PUSH.L a0
-    ENT_GETCOMPONENT ENewtronB,ECSprite,a0,a0
+    ENT_GETCOMPONENT ENewtronB,SpriteBody,a0,a0
     lea    actor_newtron_spritesheet_blue, a1
     lea    actor_newtron_sheet_blue_anim_fade_in, a2
     bsr    ECSprite_LoadAnimation
@@ -119,7 +126,7 @@ ENewtronB_Update:
     ; ======================================
     @StateFadeIn:
 
-    ENT_GETCOMPONENT ENewtronB,ECSprite,a0,a1
+    ENT_GETCOMPONENT ENewtronB,SpriteBody,a0,a1
     move.l ECSprite_AnimSubFrame(a1), d0
     swap   d0   ; Subframes to frames
     cmp.b  #ENEWTRON_B_DROP_ANIM_FRAME, d0
@@ -148,13 +155,17 @@ ENewtronB_Update:
     ; Start moving
     move.l #-EFLICKY_VEL_X, ECPhysBodyBasic_VelX(a1)
 
-    ; Set move anim
+    ; Play move anim
     PUSH.L a0
-    ENT_GETCOMPONENT ENewtronB,ECSprite,a0,a0
+    ENT_GETCOMPONENT ENewtronB,SpriteBody,a0,a0
     lea    actor_newtron_spritesheet_blue, a1
     lea    actor_newtron_sheet_blue_anim_move, a2
     bsr    ECSprite_LoadAnimation
     POP.L  a0
+
+    ; Enable thruster
+    ENT_GETCOMPONENT ENewtronB,SpriteThruster,a0,a1
+    bset   #ECSPRITE_STATE_FLAG_VISIBLE, ECSprite_StateFlags(a1)
 
     move.b #ENEWTRON_B_STATE_MOVING, ENewtronB_State(a0)
 
