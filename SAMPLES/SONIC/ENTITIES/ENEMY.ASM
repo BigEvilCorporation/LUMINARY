@@ -55,15 +55,20 @@ ECEnemy_OnHit:
     btst   #PLAYER_FLAG_SPINNING, EPlayer_StateFlags(a2)
     bne    @Spinning
 
-    ; If player jumping, take damage and rebound player
-    btst   #PLAYER_FLAG_JUMPING, EPlayer_StateFlags(a2)
-    beq    @NotJumping
-    ENT_GETCOMPONENT EPlayer,ECPhysBodyChar,a2,a1
-    move.l ECPhysBodyChar_VelY(a1), d0
+    ; If player is in air, and heading downwards, take damage and rebound player
+    ENT_GETCOMPONENT EPlayer,ECPhysBodyChar,a2,a3
+    move.w ECPhysBodyChar_LastTerrainFlags(a3), d6
+    btst   #COLLISION_FLAG_BIT_TERRAIN_W, d6
+    bne    @OnGround
+    move.l ECPhysBodyChar_VelY(a3), d0
+    tst.l  d0
+    ble    @HeadingUpwards
     neg.l  d0
-    move.l d0, ECPhysBodyChar_VelY(a1)
+    move.l d0, ECPhysBodyChar_VelY(a3)
 
+    @OnGround:
     @Spinning:
+    @HeadingUpwards:
 
     ; Despawn
     bsr    ENT_DespawnEntity
