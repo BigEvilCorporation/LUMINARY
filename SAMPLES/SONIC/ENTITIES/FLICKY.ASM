@@ -45,10 +45,24 @@ EFlicky_Initialise:
     ENT_GETCOMPONENT EFlicky,ECPhysBodyBasic,a0,a1
     move.w #0x0, ECPhysBodyBasic_DecelX(a1)
 
-    ; Aim left
-    move.b #0x1, d0
-    ENT_GETCOMPONENT EFlicky,ECSprite,a0,a0
-    SPRITE_COMPONENT_SETFLIPX_REG a0,d0
+    ; Don't collide with walls
+    bclr   #ECPHYSBODY_FLAG_BIT_COL_WALL, ECPhysBodyBasic_Flags(a1)
+
+    ; Set initial velocity
+    move.l #EFLICKY_VEL_X, ECPhysBodyBasic_VelX(a1)
+
+    ; 50/50 chance to flip direction
+    move.w #50, d0
+    bsr    RND_Chance
+
+    tst.b  d0
+    beq    @NoFlip
+
+    neg.w ECPhysBodyBasic_VelX(a1)
+    ENT_GETCOMPONENT EFlicky,ECSprite,a0,a2
+    SPRITE_COMPONENT_FLIPX a2
+
+    @NoFlip:
 
     rts
 
@@ -82,8 +96,5 @@ EFlicky_Update:
     move.l #-EFLICKY_JUMP_VEL, ECPhysBodyBasic_VelY(a1)
 
     @InAir:
-
-    ; Move
-    move.l #-EFLICKY_VEL_X, ECPhysBodyBasic_VelX(a1)
 
     rts

@@ -16,6 +16,9 @@ Bootstrap:
     ; Clear main RAM
     bsr    RAM_Clear
 
+	; Init random number generator
+	bsr    RND_Init
+
     ; Initialise Z80
     bsr    Z80_Initialise
 
