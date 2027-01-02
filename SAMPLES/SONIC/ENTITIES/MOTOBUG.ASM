@@ -7,6 +7,7 @@
 ; ============================================================================================
 
 ; Motobug constants
+EMOTOBUG_FLOOR_OFFSET                   equ -0x0008
 EMOTOBUG_VEL_X                          equ 0x0001
 EMOTOBUG_IDLE_TIME                      equ 60*3
 EMOTOBUG_EXHAUST_OFFS_X                 equ 0x18
@@ -69,23 +70,16 @@ EMotobug_Update:
     @TimerElapsed:
 
     ; Switch direction and start moving again
-    move.w EMotoBug_VelX(a0), d0
-    neg.w  d0
-    move.w d0, EMotoBug_VelX(a0)
+    neg.w  EMotoBug_VelX(a0)
 
-    ; Set sprite flip and restart animation
+    ; Flip body sprite and restart animation
     ENT_GETCOMPONENT EMotobug,SpriteBody,a0,a1
-    rol.w  #0x1, d0
-    eor.b  #0x1, d0
-    SPRITE_COMPONENT_SETFLIPX_REG a1,d0
-    move.l ECSprite_Animation(a1), a2
-    move.w SpriteAnim_DefaultSpeed(a2), ECSprite_AnimSpeed(a1)
+    SPRITE_COMPONENT_FLIPX a1
+    bset   #ECSPRITE_STATE_FLAG_PLAYING, ECSprite_StateFlags(a1)
 
-    move.w EMotoBug_VelX(a0), d0
+    ; Flip exhaust sprite and set visible
     ENT_GETCOMPONENT EMotobug,SpriteExhaust,a0,a1
-    rol.w  #0x1, d0
-    eor.b  #0x1, d0
-    SPRITE_COMPONENT_SETFLIPX_REG a1,d0
+    SPRITE_COMPONENT_FLIPX a1
     bset   #ECSPRITE_STATE_FLAG_VISIBLE, ECSprite_StateFlags(a1)
 
     @Moving:
@@ -110,6 +104,7 @@ EMotobug_Update:
     beq    @NoTerrain
 
     ; Snap to floor
+    addi.w #EMOTOBUG_FLOOR_OFFSET, d7
     move.w d7, Entity_PosY(a0)
 
     ; Update exhaust pos
@@ -131,12 +126,12 @@ EMotobug_Update:
     @NoTerrain:
 
     ; No terrain, stop moving and initialise idle timer
-    move.l #0x0, ECPhysBodyBasic_VelX(a1)
+    move.l #0x0, EMotoBug_VelX(a1)
     move.w #EMOTOBUG_IDLE_TIME, EMotobug_IdleTimer(a0)
 
     ; Stop animation
     ENT_GETCOMPONENT EMotobug,SpriteBody,a0,a1
-    move.w #0x0, ECSprite_AnimSpeed(a1)
+    bclr   #ECSPRITE_STATE_FLAG_PLAYING, ECSprite_StateFlags(a1)
 
     ; Hide exhaust
     ENT_GETCOMPONENT EMotobug,SpriteExhaust,a0,a1
