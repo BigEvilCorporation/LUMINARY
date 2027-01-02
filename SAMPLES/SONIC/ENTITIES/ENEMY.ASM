@@ -10,7 +10,6 @@
     COMPONENT_SPAWN_DATA_END
     
     ENTITY_COMPONENT_BEGIN ECEnemy
-ECEnemy_CallbackOnHit                   rs.w 1
     ENTITY_COMPONENT_END
 
 ECEnemy_Initialise:
@@ -55,7 +54,9 @@ ECEnemy_OnHit:
     btst   #PLAYER_FLAG_SPINNING, EPlayer_StateFlags(a2)
     bne    @Spinning
 
-    ; If player is in air, and heading downwards, take damage and rebound player
+    ; If player is jumping, and heading downwards, take damage and rebound player
+    btst   #PLAYER_FLAG_JUMPING, EPlayer_StateFlags(a2)
+    beq    @NotJumping
     ENT_GETCOMPONENT EPlayer,ECPhysBodyChar,a2,a3
     move.w ECPhysBodyChar_LastTerrainFlags(a3), d6
     btst   #COLLISION_FLAG_BIT_TERRAIN_W, d6
