@@ -28,6 +28,7 @@
 
     ; Engine
     include 'engine/bootstrp.asm'
+    include 'engine/maths.asm'
     include 'engine/collisn.asm'
     include 'engine/dbgdraw.asm'
     include 'engine/error.asm'
